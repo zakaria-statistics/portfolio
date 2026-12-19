@@ -34,7 +34,7 @@ Exit code 137 means the process was killed with signal 9 (128 + 9). Together wit
 
 ## The fix
 
-I raised the limit and kept the request low, so the scheduler does not reserve memory that is rarely used:
+I raised the limit to 512 MiB:
 
 ```yaml
 env:
@@ -57,8 +57,13 @@ After six and a half hours, with three namespaces watched and no restarts:
 
 The same agent with the same settings uses far more on one node than on the other. One node’s number would have given me the wrong limit.
 
+## What I got wrong
+
+I left the memory request at 128 MiB, but both pods use at least twice that all the time. The request is what the scheduler reserves, so it believes the nodes have more free memory than they do. If a node runs short, a pod using more than its request is also among the first candidates for eviction. The request should sit close to normal use.
+
 ## What I take from it
 
 - Read `Last State` before changing anything.
 - Set the limit from the busiest node, not the average.
+- Set the request from normal use, not from hope.
 - 459 out of 512 MiB is close. I will watch it before adding more namespaces.
