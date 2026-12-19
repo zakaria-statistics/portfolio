@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-bg: #0a0e14;
+  --color-surface: #111820;
+  --color-surface-light: #1a2230;
+  --color-border: #243447;
+  --color-text: #d3d7d9;
+  --color-text-dim: #8f9baa;
+  --color-green: #4ec9b0;
+  --color-blue: #6cb0e8;
+  --color-yellow: #dcdcaa;
+  --color-orange: #ce9178;
+  --color-purple: #c586c0;
+  --color-red: #f44747;
+  --color-cyan: #9cdcfe;
+}
+
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+  ::selection { background: var(--color-green); color: var(--color-bg); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
+  body { font-family: var(--font-mono); background: var(--color-bg); color: var(--color-text); }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-green); outline-offset: 3px; border-radius: 3px; }
+}
+
+.terminal-glow { box-shadow: 0 0 40px rgb(78 201 176 / 0.08), 0 24px 60px -30px rgb(0 0 0 / 0.9); }
+.cursor-blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* The hero command types itself once. 17 = length of "ls --newest-first". */
+.typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 17ch; animation: type 0.7s steps(17) 0.2s backwards; }
+@keyframes type { from { width: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor-blink, .typed { animation: none !important; }
+}
+
+/* Articles, written in Markdown */
+.prose { margin-top: 2rem; max-width: 72ch; }
+.prose > * + * { margin-top: 1.15rem; }
+.prose h2 { margin-top: 2.75rem; color: var(--color-purple); font-weight: 700; font-size: 1.3rem; }
+.prose h2::before { content: "## " / ""; }
+.prose a { color: var(--color-cyan); text-decoration: underline; text-underline-offset: 4px; }
+.prose a:hover { color: var(--color-green); }
+.prose code { color: var(--color-orange); }
+.prose pre { overflow-x: auto; padding: 1.1rem 1.25rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); font-size: 0.875rem; line-height: 1.5; }
+.prose pre code { color: var(--color-text); }
+.prose ul { display: grid; gap: 0.5rem; padding-left: 1.5rem; list-style: "- "; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: 0.5rem 1.5rem 0.5rem 0; text-align: left; border-bottom: 1px solid var(--color-border); }
+.prose th { color: var(--color-yellow); }
