@@ -24,7 +24,7 @@ export default function Home() {
           </ul>
         </TerminalWindow>
       </div>
-      <p className="mt-10 text-text-dim">Written by <a className="text-cyan underline underline-offset-4 hover:text-green" href={site.portfolio}>{site.author}</a>, DevSecOps and Cloud Engineer.</p>
+      <p className="mt-10 text-text-dim">Written by <a className="text-cyan underline underline-offset-4 hover:text-green" href={site.portfolio}>{site.author}</a>, Cloud and DevSecOps Engineer.</p>
     </main>
   );
 }
