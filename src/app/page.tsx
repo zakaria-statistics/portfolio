@@ -10,7 +10,8 @@ export default function Home() {
       <p className="mt-6 max-w-[62ch] sm:text-lg text-text-dim">{site.description}</p>
       <div className="mt-12">
         <TerminalWindow title="infra-ia: articles" command="ls --newest-first" typed>
-          <ul className="divide-y divide-border border-y border-border">
+          {posts.length === 0 && <p>No articles yet. Meanwhile, you can read <a className="text-cyan underline underline-offset-4 hover:text-green" href={`${site.portfolio}/#work`}>about my work</a>.</p>}
+          {posts.length > 0 && <ul className="divide-y divide-border border-y border-border">
             {posts.map((p) => (
               <li key={p.slug} className="py-9">
                 <h2 className="text-xl sm:text-2xl font-bold text-balance">
@@ -21,7 +22,7 @@ export default function Home() {
                 {p.diagram && <pre tabIndex={0} aria-label={`Diagram: ${p.title}`} className="mt-5 overflow-x-auto rounded-lg border border-border bg-bg p-5 text-xs sm:text-sm leading-normal text-text-dim">{p.diagram}</pre>}
               </li>
             ))}
-          </ul>
+          </ul>}
         </TerminalWindow>
       </div>
       <p className="mt-10 text-text-dim">Written by <a className="text-cyan underline underline-offset-4 hover:text-green" href={site.portfolio}>{site.author}</a>, Cloud and DevSecOps Engineer.</p>
