@@ -5,16 +5,16 @@ summary: I scanned the same small app three ways with Trivy. The source folder l
 ---
 
 ```
- source folder ──► trivy fs ──────► 4   npm packages I chose
- Dockerfile ─────► trivy config ──► 2   rules I broke
+ source folder ──► trivy fs ──────► 4   vulnerabilities, one package
+ Dockerfile ─────► trivy config ──► 2   broken rules
       │
  docker build
       │
       ▼
- built image ────► trivy image ───► 98  everything that ships
-                                     ├── 42  Alpine packages
-                                     ├── 52  npm, from the base image
-                                     └──  4  my app
+ built image ────► trivy image ───► 98  vulnerabilities
+                                     ├── 42  in Alpine packages
+                                     ├── 52  in npm, from the base image
+                                     └──  4  in my app
 ```
 
 “We scan with Trivy” does not say much until you know what it was pointed at. I made a tiny Node.js app with one old dependency and an old base image, then scanned it three ways.
@@ -66,20 +66,20 @@ docker run --rm -v trivy-cache:/root/.cache \
 | npm, which comes with the Node.js image | 52 |
 | My app | 4 |
 
-The two critical ones were both inside npm. The app starts with `node server.js`, so it never uses npm once it is running.
+The two critical ones were both inside npm. The app starts with `node server.js`, so it does not need npm to run.
 
 One warning: mounting `docker.sock` gives the container full control over Docker. Only do it with a tool you trust, at a version you chose.
 
 ## What brought the number down
 
-I changed one thing at a time and scanned the image again:
+I made the changes in steps and scanned the image again after each one:
 
 | Change | Findings left |
 |---|---|
 | Start | 98 |
 | Update `lodash` | 94 |
 | Also remove npm from the image | 42 |
-| Also move to a current base image, and run as `node` | 12 |
+| Also move to a current base image | 12 |
 
 Fixing my own dependency removed 4. The rest came from choices I had not thought of as dependencies.
 
@@ -95,7 +95,7 @@ USER node
 CMD ["node", "server.js"]
 ```
 
-The app still answers, and it now runs as user 1000 instead of root. The health check rule is still open.
+The `USER node` line changes none of these numbers. It fixes the root problem from the second scan: the app process now runs as user 1000 instead of 0, and it still answers. The health check rule is still open.
 
 ## Limits
 
